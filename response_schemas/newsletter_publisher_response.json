@@ -1,0 +1,22 @@
+{
+  "agent_name": "Newsletter Publisher",
+  "agent_id": "69a3bf35615c2690e736d161",
+  "description": "Sends the approved newsletter edition to the configured mailing list via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipients_count": "string",
+    "sent_at": "string",
+    "subject_line": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "recipients_count": "sample string",
+    "sent_at": "sample string",
+    "subject_line": "sample string",
+    "message": "sample string"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "agent_name": "Newsletter Coordinator",
+  "agent_id": "69a3bf1e615c2690e736d15f",
+  "description": "Orchestrates the research-to-draft pipeline, routes tasks to sub-agents, and aggregates the final newsletter draft for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "edition_title": "string",
+    "edition_date": "string",
+    "editorial_intro": "string",
+    "sections": [
+      {
+        "section_title": "string",
+        "stories": [
+          {
+            "headline": "string",
+            "body": "string",
+            "source_url": "string",
+            "category_tag": "string"
+          }
+        ]
+      }
+    ],
+    "closing_note": "string",
+    "total_stories": "string",
+    "research_summary": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "edition_title": "sample string",
+    "edition_date": "sample string",
+    "editorial_intro": "sample string",
+    "sections": [
+      {
+        "section_title": "sample string",
+        "stories": [
+          {
+            "headline": "sample string",
+            "body": "sample string",
+            "source_url": "sample string",
+            "category_tag": "sample string"
+          }
+        ]
+      }
+    ],
+    "closing_note": "sample string",
+    "total_stories": "sample string",
+    "research_summary": "sample string"
+  }
+}

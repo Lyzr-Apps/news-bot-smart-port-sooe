@@ -1,0 +1,53 @@
+{
+  "agent_name": "Newsletter Coordinator",
+  "agent_id": "69a3bf1e615c2690e736d15f",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "CoordinatorOutput",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" },
+          "edition_title": { "type": "string" },
+          "edition_date": { "type": "string" },
+          "editorial_intro": { "type": "string" },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "section_title": { "type": "string" },
+                "stories": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "headline": { "type": "string" },
+                      "body": { "type": "string" },
+                      "source_url": { "type": "string" },
+                      "category_tag": { "type": "string" }
+                    },
+                    "required": ["headline", "body", "source_url", "category_tag"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["section_title", "stories"],
+              "additionalProperties": false
+            }
+          },
+          "closing_note": { "type": "string" },
+          "total_stories": { "type": "string" },
+          "research_summary": { "type": "string" }
+        },
+        "required": ["status", "edition_title", "edition_date", "editorial_intro", "sections", "closing_note", "total_stories", "research_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

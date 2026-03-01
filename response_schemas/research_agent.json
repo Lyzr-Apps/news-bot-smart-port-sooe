@@ -1,0 +1,80 @@
+{
+  "agent_name": "Gen AI Research Agent",
+  "agent_id": "69a3befa778070004ef82c6c",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ResearchOutput",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "research_date": { "type": "string" },
+          "tools_and_launches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "summary": { "type": "string" },
+                "source_url": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["title", "summary", "source_url", "significance"],
+              "additionalProperties": false
+            }
+          },
+          "research_breakthroughs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "summary": { "type": "string" },
+                "source_url": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["title", "summary", "source_url", "significance"],
+              "additionalProperties": false
+            }
+          },
+          "industry_news": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "summary": { "type": "string" },
+                "source_url": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["title", "summary", "source_url", "significance"],
+              "additionalProperties": false
+            }
+          },
+          "tutorials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "summary": { "type": "string" },
+                "source_url": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["title", "summary", "source_url", "significance"],
+              "additionalProperties": false
+            }
+          },
+          "total_sources_scanned": { "type": "string" },
+          "summary": { "type": "string" }
+        },
+        "required": ["research_date", "tools_and_launches", "research_breakthroughs", "industry_news", "tutorials", "total_sources_scanned", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

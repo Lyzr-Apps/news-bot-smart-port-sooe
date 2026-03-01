@@ -1,0 +1,26 @@
+{
+  "agent_name": "Newsletter Publisher",
+  "agent_id": "69a3bf35615c2690e736d161",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "PublishResult",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" },
+          "recipients_count": { "type": "string" },
+          "sent_at": { "type": "string" },
+          "subject_line": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["status", "recipients_count", "sent_at", "subject_line", "message"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

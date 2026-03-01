@@ -1,0 +1,131 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Generate Newsletter / Scheduled Trigger",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "coordinator_agent",
+        "type": "Agent",
+        "label": "Newsletter Coordinator (Manager)",
+        "nodeCategory": "agent",
+        "agent_id": "69a3bf1e615c2690e736d15f",
+        "agent_name": "Newsletter Coordinator",
+        "agent_type": "manager",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Gen AI Research Agent (Sub)",
+        "nodeCategory": "agent",
+        "agent_id": "69a3befa778070004ef82c6c",
+        "agent_name": "Gen AI Research Agent",
+        "agent_type": "sub-agent",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "id": "drafting_agent",
+        "type": "Agent",
+        "label": "Newsletter Drafting Agent (Sub)",
+        "nodeCategory": "agent",
+        "agent_id": "69a3bf0c8ccfa8dc65981a70",
+        "agent_name": "Newsletter Drafting Agent",
+        "agent_type": "sub-agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.5,
+        "top_p": 1
+      },
+      {
+        "id": "review_node",
+        "type": "Output",
+        "label": "Draft Review & Approval",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "publisher_agent",
+        "type": "Agent",
+        "label": "Newsletter Publisher (Independent)",
+        "nodeCategory": "agent",
+        "agent_id": "69a3bf35615c2690e736d161",
+        "agent_name": "Newsletter Publisher",
+        "agent_type": "independent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Newsletter Sent Confirmation",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "coordinator_agent" },
+      { "source": "coordinator_agent", "target": "research_agent" },
+      { "source": "research_agent", "target": "drafting_agent" },
+      { "source": "drafting_agent", "target": "coordinator_agent" },
+      { "source": "coordinator_agent", "target": "review_node" },
+      { "source": "review_node", "target": "publisher_agent" },
+      { "source": "publisher_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a3befa778070004ef82c6c",
+      "name": "Gen AI Research Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_by": "69a3bf1e615c2690e736d15f"
+    },
+    {
+      "agent_id": "69a3bf0c8ccfa8dc65981a70",
+      "name": "Newsletter Drafting Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 1,
+      "managed_by": "69a3bf1e615c2690e736d15f"
+    },
+    {
+      "agent_id": "69a3bf1e615c2690e736d15f",
+      "name": "Newsletter Coordinator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        { "agent_id": "69a3befa778070004ef82c6c", "name": "Gen AI Research Agent" },
+        { "agent_id": "69a3bf0c8ccfa8dc65981a70", "name": "Newsletter Drafting Agent" }
+      ]
+    },
+    {
+      "agent_id": "69a3bf35615c2690e736d161",
+      "name": "Newsletter Publisher",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  ]
+}
