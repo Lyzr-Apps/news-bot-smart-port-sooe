@@ -2,8 +2,7 @@
 
 import React from 'react'
 import { Button } from '@/components/ui/button'
-import { FiRefreshCw, FiFileText } from 'react-icons/fi'
-import { TbSparkles } from 'react-icons/tb'
+import { FiRefreshCw, FiFileText, FiZap } from 'react-icons/fi'
 
 type AppState = 'idle' | 'generating' | 'draft_ready' | 'publishing' | 'published'
 
@@ -20,7 +19,7 @@ export default function HeroSection({ appState, onGenerate, error }: HeroSection
     <section className="relative border-b border-border">
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
         <div className="flex items-center justify-center gap-2 mb-6">
-          <TbSparkles className="w-5 h-5 text-[hsl(0,70%,55%)]" />
+          <FiZap className="w-5 h-5 text-[hsl(0,70%,55%)]" />
           <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">AI-Powered Newsletter</span>
         </div>
 

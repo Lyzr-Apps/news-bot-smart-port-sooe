@@ -4,8 +4,7 @@ import React, { useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { FiExternalLink, FiClock, FiChevronDown, FiFileText } from 'react-icons/fi'
-import { TbSparkles } from 'react-icons/tb'
+import { FiExternalLink, FiClock, FiChevronDown, FiFileText, FiZap } from 'react-icons/fi'
 
 interface Story {
   headline: string
@@ -77,7 +76,7 @@ export default function NewsletterPreview({ draft, visible }: NewsletterPreviewP
       {/* Edition Header */}
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-4">
-          <TbSparkles className="w-4 h-4 text-[hsl(0,70%,55%)]" />
+          <FiZap className="w-4 h-4 text-[hsl(0,70%,55%)]" />
           <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">Draft Preview</span>
           <Badge variant="secondary" className="text-xs bg-secondary text-secondary-foreground border-0">
             {draft?.total_stories ?? '0'} stories

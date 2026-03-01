@@ -45,7 +45,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Libre Franklin', 'Franklin Gothic', sans-serif;
     letter-spacing: -0.02em;
     line-height: 1.7;
   }
